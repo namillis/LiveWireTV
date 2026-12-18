@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Self-update: hand a downloaded, same-signer APK to the system PackageInstaller. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Package visibility (API 30+): lets UpdateInstaller check that the
+         "Install unknown apps" settings screen exists before opening it. Some
+         Google TV / Fire OS builds hide it. -->
+    <queries>
+        <intent>
+            <action android:name="android.settings.MANAGE_UNKNOWN_APP_SOURCES" />
+            <data android:scheme="package" />
+        </intent>
+    </queries>
+
+    <application>
+        <!-- Receives PackageInstaller commit callbacks for self-update. Not exported:
+             only the system, delivering our own PendingIntent, may invoke it. -->
+        <receiver
+            android:name=".feature.update.data.UpdateInstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.livewire.tv.update.INSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -64,7 +64,7 @@ CI_WAIT_SECONDS = 15 * 60
 CI_CONTEXT = "CI /"
 
 ROOT = Path(__file__).resolve().parent.parent
-APK_DIR = ROOT / "app" / "build" / "outputs" / "apk" / "release"
+APK_DIR = ROOT / "app" / "build" / "outputs" / "apk" / "forgejo" / "release"
 DIST = ROOT / "dist"
 
 
@@ -159,13 +159,13 @@ def build(ver: str, code: int, keystore: str, password: str, checks: bool) -> No
     log = DIST / "build.log"
     # The version properties change BuildConfig, so nothing from CI's cached debug build is reused:
     # running the tests and lint here repeats CI's whole run. Run them only when CI has not.
-    tasks = ["clean", ":app:testDebugUnitTest", ":app:lintDebug"] if checks else ["clean"]
+    tasks = ["clean", ":app:testForgejoDebugUnitTest", ":app:lintForgejoDebug"] if checks else ["clean"]
     what = "tests, lint and the release build" if checks else "the release build (CI already passed tests and lint)"
     print(f"release: running {what} (log: {log})")
     with open(log, "w") as fh:
         rc = subprocess.run(
             [str(ROOT / "gradlew"), "--console=plain", f"-PversionName={ver}", f"-PversionCode={code}",
-             *tasks, ":app:assembleRelease"],
+             *tasks, ":app:assembleForgejoRelease"],
             cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
     if rc != 0:
         die(f"Gradle failed (exit {rc}); see {log}")

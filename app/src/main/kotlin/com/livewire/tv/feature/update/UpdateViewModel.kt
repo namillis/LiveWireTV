@@ -118,6 +118,7 @@ class UpdateViewModel @Inject constructor(
     fun checkNow() = check(auto = false, playerOpen = false)
 
     private fun check(auto: Boolean, playerOpen: Boolean) {
+        if (!BuildConfig.UPDATES_ENABLED) return
         _state.value = UpdateUiState.Checking
         viewModelScope.launch {
             val now = System.currentTimeMillis()

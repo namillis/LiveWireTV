@@ -736,6 +736,7 @@ private fun AboutGroup(
 
     // Check for updates.
     val checkSubtitle = when {
+        com.livewire.tv.BuildConfig.PLAY_STORE_BUILD -> fmt.PLAY_STORE_SUBTITLE
         !updatesEnabled -> fmt.DEBUG_DISABLED_SUBTITLE
         updateState is com.livewire.tv.feature.update.UpdateViewModel.UpdateUiState.Checking -> fmt.CHECKING_SUBTITLE
         updateState is com.livewire.tv.feature.update.UpdateViewModel.UpdateUiState.Available ->
