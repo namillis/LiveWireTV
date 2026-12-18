@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId = "com.livewire.tv"
         minSdk = 23          // Android 6 — covers virtually all Android TV / Fire TV in use
-        targetSdk = 35
+        targetSdk = 36
         // Version is injected by scripts/release.py from the release tag
         // (-PversionName / -PversionCode); these defaults apply to local/dev builds.
         versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
@@ -81,6 +81,22 @@ android {
         }
     }
 
+    // forgejo: the sideloaded build that updates itself from git.namillis.me.
+    // play: the Google Play build. Play forbids self-updates, so it has no updater, no
+    // REQUEST_INSTALL_PACKAGES, and is listed for TVs only.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("forgejo") {
+            dimension = "distribution"
+            isDefault = true
+            buildConfigField("boolean", "PLAY_STORE_BUILD", "false")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("boolean", "PLAY_STORE_BUILD", "true")
+        }
+    }
+
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
@@ -94,6 +110,15 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("distribution" to "play")) { variant ->
+        variant.buildConfigFields?.put(
+            "UPDATES_ENABLED",
+            com.android.build.api.variant.BuildConfigField("boolean", "false", "Play builds update through Google Play"),
+        )
     }
 }
 

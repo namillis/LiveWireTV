@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Self-update: hand a downloaded, same-signer APK to the system PackageInstaller. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- TV app: touchscreen not required; leanback optional so it also installs on phones. -->
     <uses-feature
@@ -14,21 +13,13 @@
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
-    <!-- Package visibility (API 30+): lets UpdateInstaller check that the
-         "Install unknown apps" settings screen exists before opening it. Some
-         Google TV / Fire OS builds hide it. -->
-    <queries>
-        <intent>
-            <action android:name="android.settings.MANAGE_UNKNOWN_APP_SOURCES" />
-            <data android:scheme="package" />
-        </intent>
-    </queries>
-
-    <!-- Predictive Back (android:enableOnBackInvokedCallback) is left off on purpose. With it
-         on, Android 13+ stops delivering KEYCODE_BACK as a key event, which the Guide's action
-         row and the player's scrub bar rely on. TVs have no back gesture, so it gains nothing. -->
+    <!-- Predictive Back is turned off on purpose. With it on (the default from targetSdk 36),
+         Android stops delivering KEYCODE_BACK as a key event, which the Guide's action row and
+         the player's scrub bar rely on. TVs have no back gesture, so it gains nothing. -->
     <application
         android:name=".LiveWireApp"
+        android:enableOnBackInvokedCallback="false"
+        tools:targetApi="33"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -55,15 +46,5 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Receives PackageInstaller commit callbacks for self-update. Not exported:
-             only the system, delivering our own PendingIntent, may invoke it. -->
-        <receiver
-            android:name=".feature.update.data.UpdateInstallReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.livewire.tv.update.INSTALL_STATUS" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

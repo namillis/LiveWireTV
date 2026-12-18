@@ -9,7 +9,7 @@
 # Example: scripts/measure.sh 192.168.1.42
 #
 # Prereqs: adb on PATH; TV developer mode + network debugging enabled; the release
-#          APK installed (build with: ./gradlew :app:assembleRelease, then sign+install,
+#          APK installed (build with: ./gradlew :app:assembleForgejoRelease, then sign+install,
 #          or install the debug APK for a rough read).
 
 set -euo pipefail

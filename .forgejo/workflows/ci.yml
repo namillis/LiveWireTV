@@ -15,4 +15,4 @@ jobs:
       - name: Unit tests and lint
         env:
           GRADLE_OPTS: -Dorg.gradle.daemon=false
-        run: ./gradlew --console=plain :app:testDebugUnitTest :app:lintDebug
+        run: ./gradlew --console=plain :app:testForgejoDebugUnitTest :app:lintForgejoDebug

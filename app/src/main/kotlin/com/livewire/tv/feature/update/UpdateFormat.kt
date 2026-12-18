@@ -126,6 +126,9 @@ object UpdateFormat {
     /** Subtitle shown in a debug build where updates are compiled out. */
     const val DEBUG_DISABLED_SUBTITLE = "Updates are off in debug builds"
 
+    /** Subtitle shown in the Google Play build, which updates through the store. */
+    const val PLAY_STORE_SUBTITLE = "Updates come from Google Play"
+
     // ── About: "Last checked" relative time ──────────────────────────────────────
 
     /**

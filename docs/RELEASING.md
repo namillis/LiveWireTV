@@ -167,3 +167,23 @@ went backwards.
 
 The release APK uses the package `com.livewire.tv`; debug builds use
 `com.livewire.tv.debug`, so both can be installed side by side.
+
+## Google Play
+
+The `play` flavor is the Google Play build: no self-updater, no
+`REQUEST_INSTALL_PACKAGES`, and listed for TVs only. It uses the same version
+numbers and the same signing key as the Forgejo release, so a Play install and
+a sideloaded APK of the same or a newer version update each other.
+
+After the Forgejo release of a version is out, upload the same commit to Play:
+
+```bash
+export LIVEWIRE_KEYSTORE=... LIVEWIRE_KEYSTORE_PASS_FILE=... ANDROID_HOME=... JAVA_HOME=...
+export PLAY_SERVICE_ACCOUNT_JSON=~/.config/livewire-play/service-account.json
+git checkout v1.0.0
+python3 scripts/play_release.py 1.0.0 --dry-run
+python3 scripts/play_release.py 1.0.0 --track alpha --notes "What's new"
+```
+
+It uploads a draft release to the track. Send it for review in Play Console.
+The privacy policy the store listing links to is [PRIVACY.md](../PRIVACY.md).

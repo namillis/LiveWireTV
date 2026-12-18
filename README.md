@@ -172,9 +172,9 @@ between MPEG-TS and HLS in Settings.
   copied to Google Drive or a new device.
 - LiveWire connects to your provider (channels, guide, streams), to ESPN's
   public scoreboard API for the Sports screen, to wherever your provider's
-  channel list says the channel logos are hosted, and to git.namillis.me to
-  check for and download updates. You can turn off the daily update check
-  under Settings → About.
+  channel list says the channel logos are hosted, and (outside Google Play) to
+  git.namillis.me to check for and download updates. You can turn off the
+  daily update check under Settings → About.
 - There are no analytics, ads or crash reporting. The full source is in this
   repository if you want to check.
 
@@ -195,11 +195,16 @@ cd LiveWireTV
 ```
 
 ```bash
-./gradlew :app:assembleDebug          # debug APK in app/build/outputs/apk/debug/
-./gradlew :app:testDebugUnitTest      # unit tests
-./gradlew :app:lintDebug              # Android lint
-./gradlew :app:assembleRelease        # minified release APK
+./gradlew :app:assembleForgejoDebug          # debug APK in app/build/outputs/apk/forgejo/debug/
+./gradlew :app:testForgejoDebugUnitTest      # unit tests
+./gradlew :app:lintForgejoDebug              # Android lint
+./gradlew :app:assembleForgejoRelease        # minified release APK
+./gradlew :app:bundlePlayRelease             # Google Play bundle (AAB)
 ```
+
+There are two builds. `forgejo` is the sideloaded app that updates itself
+from git.namillis.me. `play` is the Google Play build: it has no updater,
+doesn't ask to install apps, and is listed for TVs only.
 
 The debug build's package is `com.livewire.tv.debug`, so it installs next to a
 release build without replacing it. To launch it from adb:
@@ -215,7 +220,7 @@ tracked files, either with `org.gradle.java.home` in
 Run the unit tests and lint before opening a pull request:
 
 ```bash
-./gradlew :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:testForgejoDebugUnitTest :app:lintForgejoDebug
 ```
 
 ## Project layout
